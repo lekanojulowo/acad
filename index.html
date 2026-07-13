@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Native AI Engineer Academy — a project-based learning platform for becoming an AI-native engineer." />
+  <title>Native AI Engineer Academy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <strong>Native AI</strong>
+          <span>Engineer Academy</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="curriculum">Curriculum</button>
+        <button class="nav-item" data-view="projects">Projects</button>
+        <button class="nav-item" data-view="mentor">AI Mentor</button>
+        <button class="nav-item" data-view="assessment">Assessment</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="eyebrow">Your goal</span>
+        <strong>Ship 4 production-grade AI systems</strong>
+        <small>Learn by building, testing, deploying, and documenting.</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Project-based programme</p>
+          <h1 id="page-title">Learning dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="reset-progress" class="button button-ghost">Reset progress</button>
+          <div class="avatar" title="Learner profile">AI</div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active-view">
+        <div class="hero">
+          <div>
+            <span class="pill">12-week professional pathway</span>
+            <h2>Become an engineer who can design, build, evaluate, and deploy AI products.</h2>
+            <p>
+              The programme combines software engineering, LLM application development,
+              AI agents, retrieval systems, evaluation, security, product thinking, and deployment.
+            </p>
+            <button class="button button-primary" data-go="curriculum">Continue learning</button>
+          </div>
+          <div class="hero-score">
+            <span>Overall progress</span>
+            <strong id="overall-progress-number">0%</strong>
+            <div class="progress-track">
+              <div id="overall-progress-bar" class="progress-fill"></div>
+            </div>
+            <small id="completed-lessons-label">0 of 36 lessons completed</small>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Lessons completed</span>
+            <strong id="stat-lessons">0</strong>
+            <small>Structured lessons and labs</small>
+          </article>
+          <article class="stat-card">
+            <span>Projects shipped</span>
+            <strong id="stat-projects">0</strong>
+            <small>Portfolio-grade products</small>
+          </article>
+          <article class="stat-card">
+            <span>Assessment score</span>
+            <strong id="stat-score">—</strong>
+            <small>Latest knowledge check</small>
+          </article>
+          <article class="stat-card">
+            <span>Current phase</span>
+            <strong id="stat-phase">Foundations</strong>
+            <small>Automatically updates with progress</small>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Learning pathway</p>
+            <h2>Four phases to professional capability</h2>
+          </div>
+        </div>
+
+        <div id="phase-grid" class="phase-grid"></div>
+      </section>
+
+      <section id="curriculum" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Curriculum</p>
+            <h2>12 weeks, 36 lessons, 4 capstone builds</h2>
+          </div>
+          <div class="filter-row" id="phase-filters"></div>
+        </div>
+        <div id="module-list" class="module-list"></div>
+      </section>
+
+      <section id="projects" class="view">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Portfolio</p>
+            <h2>Build evidence, not certificates alone</h2>
+          </div>
+        </div>
+        <div id="project-grid" class="project-grid"></div>
+      </section>
+
+      <section id="mentor" class="view">
+        <div class="mentor-layout">
+          <div>
+            <p class="eyebrow">ChatGPT learning workflow</p>
+            <h2>Your AI mentor prompt studio</h2>
+            <p class="lead">
+              Select a workflow, add your current topic, and copy the generated prompt into ChatGPT.
+              The prompts force active learning, code review, testing, reflection, and project delivery.
+            </p>
+
+            <label for="mentor-mode">Mentor workflow</label>
+            <select id="mentor-mode">
+              <option value="socratic">Socratic tutor</option>
+              <option value="code-review">Senior code reviewer</option>
+              <option value="project-coach">Project delivery coach</option>
+              <option value="interviewer">Technical interviewer</option>
+              <option value="debugger">Debugging partner</option>
+            </select>
+
+            <label for="mentor-topic">Topic, code, or problem</label>
+            <textarea id="mentor-topic" rows="8" placeholder="Example: I am building a retrieval-augmented chatbot for Nigerian government policy documents. I understand basic Python but I am struggling with chunking and evaluation."></textarea>
+
+            <div class="button-row">
+              <button id="generate-prompt" class="button button-primary">Generate mentor prompt</button>
+              <button id="copy-prompt" class="button button-ghost">Copy prompt</button>
+            </div>
+          </div>
+
+          <div class="prompt-panel">
+            <div class="prompt-panel-header">
+              <span>Generated prompt</span>
+              <span id="copy-status" class="copy-status"></span>
+            </div>
+            <pre id="mentor-output">Choose a workflow and describe what you are learning.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="assessment" class="view">
+        <div class="assessment-layout">
+          <div>
+            <p class="eyebrow">Readiness check</p>
+            <h2>Native AI Engineer knowledge assessment</h2>
+            <p class="lead">
+              This short assessment tests whether you understand the engineering principles behind
+              reliable AI products—not just prompting.
+            </p>
+            <form id="quiz-form"></form>
+            <button id="submit-quiz" class="button button-primary">Submit assessment</button>
+          </div>
+          <aside class="result-card">
+            <span>Your latest result</span>
+            <strong id="quiz-score">Not attempted</strong>
+            <p id="quiz-feedback">Complete the assessment to receive a readiness recommendation.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
